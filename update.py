@@ -6,7 +6,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-REPO = "slawekradzyminski/qrcheck"
+REPO = "vividqr/qrcheck"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 TARGETS = {
     "x86_64-apple-darwin": "intel_macos",

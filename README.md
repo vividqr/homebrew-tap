@@ -1,11 +1,11 @@
 # homebrew-tap
 
-Homebrew tap for [qrcheck](https://github.com/slawekradzyminski/qrcheck) by [VividQR](https://www.vividqr.app/qr-code-stopped-working).
+Homebrew tap for [qrcheck](https://github.com/vividqr/qrcheck) by [VividQR](https://www.vividqr.app/qr-code-stopped-working).
 
 ## Install
 
 ```sh
-brew install slawekradzyminski/tap/qrcheck
+brew install vividqr/tap/qrcheck
 ```
 
 Optional: `brew install poppler ffmpeg` for extra input support.
