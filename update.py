@@ -112,6 +112,11 @@ end
     out = Path(__file__).resolve().parent / "Formula" / "qrcheck.rb"
     out.parent.mkdir(exist_ok=True)
     out.write_text(formula)
+    readme = out.parents[1] / "README.md"
+    text, count = re.subn(r"(?m)^\*\*[^\n]*\*\*$", f"**{desc}.**", readme.read_text(), count=1)
+    if count != 1:
+        sys.exit("Missing Homebrew README introduction")
+    readme.write_text(text)
     print(f"wrote {out} for {tag}")
 
 

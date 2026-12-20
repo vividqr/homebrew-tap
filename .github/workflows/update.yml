@@ -23,10 +23,10 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if [ -n "$(git status --porcelain Formula)" ]; then
+          if [ -n "$(git status --porcelain Formula README.md)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add Formula/qrcheck.rb
+            git add Formula/qrcheck.rb README.md
             git commit -m "qrcheck: update formula"
             git push
           else
