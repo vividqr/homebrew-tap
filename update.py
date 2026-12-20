@@ -32,6 +32,14 @@ def main():
         sys.exit(f"invalid tag: {tag!r}")
     version = tag[1:]
 
+    # Use the first sentence from the release metadata, limited to plain Ruby-safe text.
+    desc = "Scan QR codes in images, PDFs and videos before you print or publish"
+    if version != "0.1.0":
+        metadata = json.loads(fetch(f"https://raw.githubusercontent.com/{REPO}/{tag}/npm/package.json"))
+        candidate = metadata["description"].split(". ", 1)[0].rstrip(".")
+        if re.fullmatch(r"[a-zA-Z0-9 ,_-]{1,80}", candidate):
+            desc = candidate
+
     assets = {a["name"]: a for a in release.get("assets", [])}
     if "SHA256SUMS" not in assets:
         sys.exit("SHA256SUMS asset missing")
@@ -64,7 +72,7 @@ def main():
         return f'      url "{url}"\n      sha256 "{sha}"\n'
 
     formula = f'''class Qrcheck < Formula
-  desc "QR code checker by VividQR"
+  desc "{desc}"
   homepage "https://www.vividqr.app/qr-code-stopped-working"
   version "{version}"
   license "MIT"

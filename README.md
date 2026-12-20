@@ -1,6 +1,8 @@
-# homebrew-tap
+# qrcheck for Homebrew
 
 Homebrew tap for [qrcheck](https://github.com/vividqr/qrcheck) by [VividQR](https://www.vividqr.app/qr-code-stopped-working).
+
+**Scan QR codes in images, PDFs and videos before you print or publish.**
 
 ## Install
 
@@ -8,7 +10,26 @@ Homebrew tap for [qrcheck](https://github.com/vividqr/qrcheck) by [VividQR](http
 brew install vividqr/tap/qrcheck
 ```
 
-Optional: `brew install poppler ffmpeg` for extra input support.
+Images work immediately. Run `brew install poppler ffmpeg` for PDFs and videos.
+
+## Example
+
+```sh
+qrcheck poster.png
+qrcheck flyer.pdf
+```
+
+![qrcheck demo](https://raw.githubusercontent.com/vividqr/qrcheck/main/docs/demo.gif)
+
+## Warnings and offline use
+
+Look for low contrast, tight margins and repeated URLs. Scans stay local. Add `--check-links` only for trusted files to visit the destinations.
+
+## More
+
+- [Free VividQR photo checker](https://www.vividqr.app/qr-code-stopped-working)
+- [CLI manual and documentation](https://github.com/vividqr/qrcheck#readme)
+- [Other distribution channels](https://github.com/vividqr/qrcheck#install) for qrcheck
 
 ## How it works
 

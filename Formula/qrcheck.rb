@@ -1,5 +1,5 @@
 class Qrcheck < Formula
-  desc "QR code checker by VividQR"
+  desc "Scan QR codes in images, PDFs and videos before you print or publish"
   homepage "https://www.vividqr.app/qr-code-stopped-working"
   version "0.1.0"
   license "MIT"
