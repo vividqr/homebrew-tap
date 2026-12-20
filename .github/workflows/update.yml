@@ -1,0 +1,34 @@
+name: Update formula
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate formula
+        run: python3 update.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain Formula)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Formula/qrcheck.rb
+            git commit -m "qrcheck: update formula"
+            git push
+          else
+            echo "No changes"
+          fi
